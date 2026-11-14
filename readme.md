@@ -204,11 +204,12 @@ with additional baselines and datasets can be found in the paper.
 ## Citation
 
 ```bibtex
-@article{2026laplaceadapter,
-    title={LaplaceAdapter: Laplace-Based Bayesian Fine-tuning for Vision-Language Models},
-    author={xxx},
-    journal={Engineering Applications of Artificial Intelligence},
-    year={2026}
+@ARTICLE{2026laplaceadapter,
+title={LaplaceAdapter: Laplace-Based Bayesian Fine-tuning for Vision-Language Models},
+author={Anonymous Authors},
+journal={Soft Computing},
+year={2026},
+note={Manuscript submitted}
 }
 ```
 
