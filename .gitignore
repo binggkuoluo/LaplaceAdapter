@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 local_runs/
 local_inputs/
-reproduction/build/
+code/build/
 *.pt
 *.pth
 *.ckpt

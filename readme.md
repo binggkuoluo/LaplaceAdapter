@@ -4,11 +4,11 @@ Post-hoc local Gaussian modeling for frozen-encoder CLIP class-prototype adaptat
 
 ## Implementation
 
-The implementation and experiment tools are in [`reproduction/`](reproduction/). They include
+The implementation and experiment tools are in [`code/`](code/). They include
 the nine-method common benchmark, prototype fitting, curvature construction,
 linearized Monte Carlo prediction, calibration and selective metrics, OOD and
 component/extension tools, configurations, split files, and analysis scripts.
-The commands below use the `reproduction/` entry points. The repository root
+The commands below use the `code/` entry points. The repository root
 also provides a Dassl-based training entry point.
 
 LA fits regularized prototypes, constructs a curvature-based local Gaussian, and
@@ -43,7 +43,7 @@ OOD detection, and the SigLIP extension favors BA in accuracy and ECE.
 ## Install and check
 
 ```bash
-cd reproduction
+cd code
 python -m pip install -e .
 python -m laplace_portable doctor
 python -m laplace_portable smoke --output ../local_runs/smoke
@@ -84,21 +84,21 @@ results are external inputs; large prediction arrays are stored separately.
 
 ## Repository structure and data requirements
 
-* [`reproduction/configs/`](reproduction/configs/): portable examples, completed
+* [`code/configs/`](code/configs/): portable examples, completed
   classification matrix, recorded P2 evaluation temperatures and text templates.
-* [`reproduction/data_splits/`](reproduction/data_splits/): nine saved split files;
+* [`code/data_splits/`](code/data_splits/): nine saved split files;
   ImageNet and Aircraft use explicit index-building inputs and identity records.
-* [`reproduction/analysis/`](reproduction/analysis/): aggregation and plotting tools.
-* [`reproduction/provenance/`](reproduction/provenance/): pinned baseline sources.
-* [`reproduction/docs/`](reproduction/docs/): paper identity and release checks.
+* [`code/analysis/`](code/analysis/): aggregation and plotting tools.
+* [`code/provenance/`](code/provenance/): pinned baseline sources.
+* [`code/docs/`](code/docs/): paper identity and release checks.
 
 The benchmark evaluates the methods under a common protocol, with method-specific
 settings recorded in the profiles. Exact reproduction of a dataset or extension
 experiment requires its corresponding source/configuration records and input
 assets. Raw images, pretrained weights and large cached tensors are supplied
 separately. Analysis scripts specify their expected inputs; adjust input paths
-for your local environment. Paper file hashes are recorded in `reproduction/docs/`.
+for your local environment. Paper file hashes are recorded in `code/docs/`.
 
 Baseline source repositories and pinned versions are listed in
-`reproduction/provenance/THIRD_PARTY_SOURCES.txt`. Third-party components retain
+`code/provenance/THIRD_PARTY_SOURCES.txt`. Third-party components retain
 their applicable upstream license terms.
