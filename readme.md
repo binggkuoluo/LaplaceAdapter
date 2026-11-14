@@ -2,14 +2,14 @@
 
 Post-hoc local Gaussian modeling for frozen-encoder CLIP class-prototype adaptation.
 
-## Revised experiments
+## Implementation
 
-The revision implementation is in [`reproduction/`](reproduction/). It includes
+The implementation and experiment tools are in [`reproduction/`](reproduction/). They include
 the nine-method common benchmark, prototype fitting, curvature construction,
 linearized Monte Carlo prediction, calibration and selective metrics, OOD and
 component/extension tools, configurations, split files, and analysis scripts.
-The original root-level Dassl implementation remains available for historical use.
-Use the revision entry points for the revised experimental protocol.
+The commands below use the `reproduction/` entry points. The repository root
+also provides a Dassl-based training entry point.
 
 LA fits regularized prototypes, constructs a curvature-based local Gaussian, and
 averages per-draw softmax probabilities from a locally linearized classifier.
@@ -55,7 +55,7 @@ It does not reproduce benchmark results or load pretrained encoders. Use a fresh
 output directory. Optional dependencies are available via `.[encoders,analysis]`.
 OpenAI CLIP must use the identified implementation (the repository's `clip/`
 package or its pinned upstream), not an unrelated PyPI package named `clip`.
-The verified CPU dependency list is separate from the historical GPU environment.
+The verified CPU dependency list is provided separately from the GPU experiment environment.
 
 ## Real data and metrics
 
@@ -69,21 +69,20 @@ python -m laplace_portable summarize --input raw_per_run.csv --output NEW_SUMMAR
 Paths in a config are relative to that config file. Supply your own verified
 feature bank, data/weight assets, output path and required source/registry records;
 enable the intended operations in the execution-policy JSON. The `plan` command
-only prints the command. Historical identity checks remain active.
+only prints the command. Source and data identity checks remain active.
 The examples are templates, not self-contained download-and-train recipes.
 
 `evaluate-probabilities` accepts `probabilities[N,C]` and integer `labels[N]`
 in a numeric NPZ. ECE uses top-label equal-width bins; AdaECE uses confidence
 quantile edges with sample-count weighting and tied confidences kept together.
 BA's primary logit-mean predictor and its probability-mean control are distinct.
-The scientific aggregation and metric operators are retained unchanged.
+The evaluator and summary commands use the metric definitions and aggregation rules described in the paper.
 
-The summary command requires the original 10692-row primary result CSV.
-The preparation checks regenerated 3564 summary rows, 54 macro rows and 324
-macro-by-shot rows with zero numerical difference. Raw experiment results are
-external inputs; the code repository does not contain the large prediction arrays.
+The summary command takes the 10692-row primary result CSV and generates
+3564 summary rows, 54 macro rows and 324 macro-by-shot rows. Raw experiment
+results are external inputs; large prediction arrays are stored separately.
 
-## Source and reproduction scope
+## Repository structure and data requirements
 
 * [`reproduction/configs/`](reproduction/configs/): portable examples, completed
   classification matrix, recorded P2 evaluation temperatures and text templates.
@@ -93,15 +92,13 @@ external inputs; the code repository does not contain the large prediction array
 * [`reproduction/provenance/`](reproduction/provenance/): pinned baseline sources.
 * [`reproduction/docs/`](reproduction/docs/): paper identity and release checks.
 
-These are common-protocol ports, with method-specific exceptions recorded in the
-profiles. One frozen source snapshot does not certify every historical dataset
-or extension run. Archived per-scope source/config records and real assets are
-needed for exact historical restoration. Server scheduling/approval records,
-credentials, raw images, pretrained weights and large cached tensors are excluded.
-Historical analysis scripts retain their original input conventions; inspect and
-relocate inputs before use. The two final paper PDFs were used for documentation
-alignment and are identified by hash; they are not uploaded here.
+The benchmark evaluates the methods under a common protocol, with method-specific
+settings recorded in the profiles. Exact reproduction of a dataset or extension
+experiment requires its corresponding source/configuration records and input
+assets. Raw images, pretrained weights and large cached tensors are supplied
+separately. Analysis scripts specify their expected inputs; adjust input paths
+for your local environment. Paper file hashes are recorded in `reproduction/docs/`.
 
-Third-party source attribution is retained. This update does not assign a new
-blanket license to third-party-derived code; consult the identified upstream
-repositories for their terms. See `reproduction/provenance/THIRD_PARTY_SOURCES.txt`.
+Baseline source repositories and pinned versions are listed in
+`reproduction/provenance/THIRD_PARTY_SOURCES.txt`. Third-party components retain
+their applicable upstream license terms.
