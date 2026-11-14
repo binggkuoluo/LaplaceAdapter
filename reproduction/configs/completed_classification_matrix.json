@@ -1,0 +1,59 @@
+{
+  "schema": "LAPLACE_COMPLETED_CLASSIFICATION_MATRIX_V1",
+  "datasets": [
+    "caltech101",
+    "dtd",
+    "eurosat",
+    "fgvc_aircraft",
+    "food101",
+    "imagenet",
+    "oxford_flowers",
+    "oxford_pets",
+    "stanford_cars",
+    "sun397",
+    "ucf101"
+  ],
+  "backbones": [
+    "RN50",
+    "ViT-B/16"
+  ],
+  "shots": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "methods": [
+    "LP",
+    "TipA",
+    "TipA-f",
+    "CrossModal",
+    "TaskRes_regular",
+    "LP++",
+    "CLAP",
+    "BA",
+    "LA"
+  ],
+  "conditions": [
+    "T1",
+    "P2",
+    "P3"
+  ],
+  "observed_primary_rows": 10692,
+  "trained_method_cells": 3564,
+  "dataset_backbone_support_cells": 396,
+  "source_raw_csv_sha256": "4bd51dd44373d75d41a4481c932443da4242c5ffd4ab00c6be03f000f61037c6",
+  "P2_temperature_record": "P2_completed_evaluation_temperatures.csv",
+  "P2_temperature_record_scope": "Observed evaluation scalars, not a substitute for the frozen provenance resolver",
+  "P3_scope": "Use original training-support selection receipt; never substitute a test-derived scalar",
+  "formal_epoch_budget": "method profile, not an arbitrary common override",
+  "runtime_caveat": "The ImageNet frozen runtime alone does not include all legacy dataset-specific source/temperature patches. Preserve exact per-scope source/config identities when replaying historical runs.",
+  "scientific_configuration_changed": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "LAPLACE_LOCAL_EXECUTION_POLICY_V1",
+  "policy_id": "operator_owned_explicit_local_policy",
+  "note": "Set only the operations you intend to run to true. This is local execution intent, not a historical experiment receipt.",
+  "allowed_operations": {
+    "fit": false,
+    "predict": false,
+    "posterior": false,
+    "OOD": false
+  }
+}

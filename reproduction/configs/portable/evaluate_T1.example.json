@@ -1,0 +1,18 @@
+{
+  "schema": "LAPLACE_PORTABLE_RUN_V1",
+  "note": "Restore a completed fit; this does not retrain it. Keep the fitted-source checks and original bank identity.",
+  "paths": {
+    "records_root": "../../../records",
+    "execution_policy": "execution_policy.example.json"
+  },
+  "arguments": {
+    "phase": "evaluate",
+    "device": "cuda",
+    "output": "../../../local_runs/eurosat_RN50_shot16_seed1_LA",
+    "mc-samples": 1000,
+    "logical-batch": 256,
+    "evaluation-name": "main_T1",
+    "temperature": 1.0,
+    "temperature-condition": "main_T1"
+  }
+}

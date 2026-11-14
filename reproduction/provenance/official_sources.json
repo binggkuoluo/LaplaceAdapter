@@ -1,0 +1,27 @@
+{
+  "TipAdapter": {
+    "official_repository": "https://github.com/gaopengcuhk/Tip-Adapter",
+    "commit": "d0e2d6f8c5feb8b6ce937b757810761f7155d4d5"
+  },
+  "TaskRes": {
+    "official_repository": "https://github.com/geekyutao/TaskRes",
+    "commit": "5195359661d6bef661090c33b81aacfc7d7cc181"
+  },
+  "CrossModal": {
+    "official_repository": "https://github.com/linzhiqiu/cross_modal_adaptation",
+    "commit": "c0eccb7baa9ab30ba14629c56eb6ce86e53f1016"
+  },
+  "LPplusplus": {
+    "official_repository": "https://github.com/FereshteShakeri/FewShot-CLIP-Strong-Baseline",
+    "commit": "f81054f995b060f8348d20e7306e15889b70c786"
+  },
+  "BA": {
+    "official_repository": "https://github.com/pablomorales92/BayesAdapter",
+    "commit": "92430b36dcbe039ad6ea32a986f0d245afbdda8d"
+  },
+  "CLAP_LP": {
+    "commit": "dbdf4095b3d824546474c725539b9f4efff3ca0e",
+    "source": "CLAP/trainers/adapters.py",
+    "official_repository": "https://github.com/jusiro/CLAP"
+  }
+}

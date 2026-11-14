@@ -1,0 +1,29 @@
+{
+  "source_candidate": "20261111",
+  "files_copied": 109,
+  "syntax_passed": true,
+  "credential_pattern_scan": "passed",
+  "scientific_core_changed": false,
+  "excluded": [
+    "build",
+    "egg-info",
+    "pycache",
+    "historical operation/approval records"
+  ],
+  "manuscripts": [
+    {
+      "name": "最终LA正文.pdf",
+      "pages": 13,
+      "sha256": "c0fa470079471e136c730c4e42555021bd528388b2e2ac129119665c6507aaa8"
+    },
+    {
+      "name": "最终LA附录.pdf",
+      "pages": 86,
+      "sha256": "380aa8aee725b09a442b6b4fb6407d9631a6c2f10d4871afd4323317b382111e"
+    }
+  ],
+  "portable_unit_tests": 4,
+  "unit_tests_passed": true,
+  "nine_method_synthetic_pipeline_passed": true,
+  "core_and_portable_files_byte_identical_to_prepared_candidate": true
+}

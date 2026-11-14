@@ -1,0 +1,21 @@
+{
+  "schema": "LAPLACE_PORTABLE_RUN_V1",
+  "note": "Paths are relative to this JSON. Replace them with your own verified inputs. Plan never starts a job. Existing scientific checks remain active.",
+  "paths": {
+    "records_root": "../../../records",
+    "execution_policy": "execution_policy.example.json"
+  },
+  "arguments": {
+    "phase": "fit",
+    "method": "LA",
+    "device": "cuda",
+    "bank": "../../../local_inputs/eurosat_RN50_shot16_seed1.pt",
+    "output": "../../../local_runs/eurosat_RN50_shot16_seed1_LA",
+    "batch-seed": 21001,
+    "augmentation-seed": 21002,
+    "mc-seed": 21003,
+    "initialization-seed": 21004,
+    "text-seed": 21005,
+    "train-view-count": 20
+  }
+}

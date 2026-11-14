@@ -1,0 +1,245 @@
+{
+  "schema": "TIP_FIXED_INPUT_PROFILES_V1",
+  "official_commit": "d0e2d6f8c5feb8b6ce937b757810761f7155d4d5",
+  "official_archive_sha256": "4b83154ee4f65d7cc4feb9be95fa66fef61380ce3b84d10b6e448841cffecddf",
+  "methods": [
+    "TipA",
+    "TipA-f"
+  ],
+  "coefficient_selection": "per_dataset_official_init_alpha_and_init_beta_frozen_without_any_validation_or_test_search",
+  "native_dataset_settings": {
+    "caltech101": {
+      "init_alpha": 3.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/caltech101.yaml",
+      "source_sha256": "b4d6b53386d8e11869d7d12fc35f0e3ee648d7b28d01b1a99b15ed834d5deac2"
+    },
+    "dtd": {
+      "init_alpha": 2.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/dtd.yaml",
+      "source_sha256": "1f10eee66918c18822fb98aa0c4d554390a3037da6e6f3fcb4145c48a47f1bcd"
+    },
+    "eurosat": {
+      "init_alpha": 2.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 100.0,
+      "source_path": "configs/eurosat.yaml",
+      "source_sha256": "553583544a96ef08fb218318ffd3c305df055a85048c8011cf3a47ab617af3cf"
+    },
+    "fgvc_aircraft": {
+      "init_alpha": 5.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/fgvc.yaml",
+      "source_sha256": "dfa0ad0ec8f5059aad2e8ddbc9307efdfb63aea013dc7624fd12c77465aaeb65"
+    },
+    "food101": {
+      "init_alpha": 1.17,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/food101.yaml",
+      "source_sha256": "1c4b8ee35ea27bec5635960a16cdab9bed02651e5f3de38fefe99647ce43571a"
+    },
+    "imagenet": {
+      "init_alpha": 1.17,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/imagenet.yaml",
+      "source_sha256": "70cd712f6f37a319b9011de5fb657f3d6ba2803eb7e7193c1293c8bfb1b24712"
+    },
+    "oxford_flowers": {
+      "init_alpha": 10.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/oxford_flowers.yaml",
+      "source_sha256": "965badf5e312108cdc33931a0d6c82ecef9c5bb210d80684b025e3a5aa152ff3"
+    },
+    "oxford_pets": {
+      "init_alpha": 1.17,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/oxford_pets.yaml",
+      "source_sha256": "4984a5299bf0255caa9671946921a73784ab9dbbe36a7ed8d15523aef6d3865f"
+    },
+    "stanford_cars": {
+      "init_alpha": 3.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/stanford_cars.yaml",
+      "source_sha256": "313dd0188629f0bd624cf3a6927eab2b8b465d9c09be4201fbadd0312d23848a"
+    },
+    "sun397": {
+      "init_alpha": 1.17,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/sun397.yaml",
+      "source_sha256": "463e2230151f6bd77ec92cfdbc53ebdca9dd38312b1d62541e12f4ae9016a170"
+    },
+    "ucf101": {
+      "init_alpha": 3.0,
+      "init_beta": 1.0,
+      "lr": 0.001,
+      "augment_epoch": 10.0,
+      "train_epoch": 20.0,
+      "source_path": "configs/ucf101.yaml",
+      "source_sha256": "57cc21fcc02f0669d1832136eae452ab2c331491f1c51d93314208efd6a9ff17"
+    }
+  },
+  "cache_aggregation": "mean_raw_view_embeddings_per_original_then_L2_normalize; do_not_normalize_each_view_before_mean",
+  "shared_bank_augmentation_count": 20,
+  "native_cache_augmentation_count": 10,
+  "TipA": {
+    "training_free": true,
+    "prediction_temperature": 1
+  },
+  "TipA-f": {
+    "main_profile_name": "matched_SGD",
+    "training_free": false,
+    "trainable_parameters": "one_cache_key_vector_per_original_support_image; updated_keys_not_renormalized",
+    "optimizer": "SGD",
+    "learning_rate": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0,
+    "epochs": 300,
+    "scheduler": "cosine_no_warmup",
+    "checkpoint_selection": "last_epoch_300",
+    "native_optimizer_record_only": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "eps": 0.0001,
+      "weight_decay_default": 0.01,
+      "epochs": "EuroSAT100_others20",
+      "checkpoint_selection": "official_script_selects_test_best_then_searches_hyperparameters;not_preserved_in_new_matched_protocol"
+    }
+  },
+  "shared_input_adaptations": [
+    "float32_common_raw_image_bank_and_common_text_prototypes",
+    "shared_CLIP_exp_logit_scale_instead_of_native_script_hardcoded100_if_they_differ",
+    "common20view_bank_instead_of_official10view_cache",
+    "TipAF_shared_optimizer_schedule_and_last_epoch_selection",
+    "no_validation_or_test_hyperparameter_search"
+  ],
+  "source_positions": {
+    "main.py": [
+      {
+        "line": 32,
+        "text": "clip_logits = 100. * val_features @ clip_weights"
+      },
+      {
+        "line": 37,
+        "text": "beta, alpha = cfg['init_beta'], cfg['init_alpha']"
+      },
+      {
+        "line": 40,
+        "text": "cache_logits = ((-1) * (beta - beta * affinity)).exp() @ cache_values"
+      },
+      {
+        "line": 53,
+        "text": "clip_logits = 100. * test_features @ clip_weights"
+      },
+      {
+        "line": 59,
+        "text": "cache_logits = ((-1) * (best_beta - best_beta * affinity)).exp() @ cache_values"
+      },
+      {
+        "line": 72,
+        "text": "optimizer = torch.optim.AdamW(adapter.parameters(), lr=cfg['lr'], eps=1e-4)"
+      },
+      {
+        "line": 75,
+        "text": "beta, alpha = cfg['init_beta'], cfg['init_alpha']"
+      },
+      {
+        "line": 88,
+        "text": "image_features = clip_model.encode_image(images)"
+      },
+      {
+        "line": 91,
+        "text": "affinity = adapter(image_features)"
+      },
+      {
+        "line": 92,
+        "text": "cache_logits = ((-1) * (beta - beta * affinity)).exp() @ cache_values"
+      },
+      {
+        "line": 93,
+        "text": "clip_logits = 100. * image_features @ clip_weights"
+      },
+      {
+        "line": 96,
+        "text": "loss = F.cross_entropy(tip_logits, target)"
+      },
+      {
+        "line": 115,
+        "text": "cache_logits = ((-1) * (beta - beta * affinity)).exp() @ cache_values"
+      },
+      {
+        "line": 116,
+        "text": "clip_logits = 100. * test_features @ clip_weights"
+      },
+      {
+        "line": 137,
+        "text": "cache_logits = ((-1) * (best_beta - best_beta * affinity)).exp() @ cache_values"
+      }
+    ],
+    "utils.py": [
+      {
+        "line": 52,
+        "text": "image_features = clip_model.encode_image(images)"
+      },
+      {
+        "line": 53,
+        "text": "train_features.append(image_features)"
+      },
+      {
+        "line": 59,
+        "text": "cache_keys = torch.cat(cache_keys, dim=0).mean(dim=0)"
+      },
+      {
+        "line": 60,
+        "text": "cache_keys /= cache_keys.norm(dim=-1, keepdim=True)"
+      },
+      {
+        "line": 62,
+        "text": "cache_values = F.one_hot(torch.cat(cache_values, dim=0)).half()"
+      },
+      {
+        "line": 82,
+        "text": "image_features = clip_model.encode_image(images)"
+      },
+      {
+        "line": 116,
+        "text": "cache_logits = ((-1) * (beta - beta * affinity)).exp() @ cache_values"
+      },
+      {
+        "line": 117,
+        "text": "clip_logits = 100. * features @ clip_weights"
+      }
+    ]
+  },
+  "state_dict_dynamic_cache_load_supported": true,
+  "diagnostic_only_no_formal_training": true
+}

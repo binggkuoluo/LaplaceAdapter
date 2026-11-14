@@ -1,0 +1,32 @@
+Source provenance for the revision implementation
+=========================================
+These are shared-protocol ports, not untouched executions of each author repo.
+
+CLAP and LP:
+https://github.com/jusiro/CLAP
+dbdf4095b3d824546474c725539b9f4efff3ca0e
+
+BayesAdapter:
+https://github.com/pablomorales92/BayesAdapter
+92430b36dcbe039ad6ea32a986f0d245afbdda8d
+
+Tip-Adapter / Tip-Adapter-F:
+https://github.com/gaopengcuhk/Tip-Adapter
+d0e2d6f8c5feb8b6ce937b757810761f7155d4d5
+
+TaskRes:
+https://github.com/geekyutao/TaskRes
+5195359661d6bef661090c33b81aacfc7d7cc181
+
+CrossModal:
+https://github.com/linzhiqiu/cross_modal_adaptation
+c0eccb7baa9ab30ba14629c56eb6ce86e53f1016
+
+LP++:
+https://github.com/FereshteShakeri/FewShot-CLIP-Strong-Baseline
+f81054f995b060f8348d20e7306e15889b70c786
+
+The method profiles and registry retain optimizer/input/selection differences.
+The local BA and CLAP snapshots do not contain a root LICENSE file. No blanket
+license for third-party-derived code has been invented. Consult the identified upstream repositories for applicable terms and notices.
+Source provenance does not certify complete training-trajectory equivalence.

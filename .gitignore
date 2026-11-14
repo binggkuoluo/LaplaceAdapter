@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+local_runs/
+local_inputs/
+reproduction/build/
+*.pt
+*.pth
+*.ckpt
+.env

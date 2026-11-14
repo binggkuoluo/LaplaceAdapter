@@ -1,0 +1,52 @@
+{
+  "schema": "LA_LINEAR_PROFILES_V1",
+  "status": "implemented_official_core_equivalence_pending",
+  "shared_training": {
+    "optimizer": "SGD", "lr": 0.1, "momentum": 0.9, "weight_decay": 0.0,
+    "epochs": 300, "scheduler": "cosine_no_warmup", "image_batch_size": 256,
+    "image_sampling": "common_actual_ID_one_augmentation_per_original_per_epoch_retained_tail",
+    "selection": "prespecified_last_checkpoint", "postprocessing_temperature": 1.0,
+    "research_training_started": false
+  },
+  "LP": {
+    "class": "LPAdapter", "method_id": "LP", "variant_label": "LP_cosine_random",
+    "source_commit": "dbdf4095b3d824546474c725539b9f4efff3ca0e",
+    "source": "CLAP/trainers/adapters.py:145-147,343-354; forward_backward:679-709",
+    "initialization": "CPU_Kaiming_normal_default_fan_in_leaky_relu_a0_then_move_to_target_device",
+    "initialization_seed": "bound_per_run_by_formal_runner",
+    "bias": false, "normalize_features": true, "normalize_weights_every_forward": true,
+    "loss": "image_mean_cross_entropy", "constraint": "none",
+    "exp_scale": "shared_frozen_CLIP_logit_scale",
+    "not_claimed": "unpublished_BayesAdapter_historical_LP_configuration_or_original_openai_linear_probe_reconstruction"
+  },
+  "TaskRes_regular": {
+    "class": "TaskResAdapter", "method_id": "TaskRes_regular", "variant_label": "TaskRes_regular_common_SGD",
+    "source_commit": "5195359661d6bef661090c33b81aacfc7d7cc181",
+    "source": "trainers/taskres.py:91-101,118-142,198-217,270-295",
+    "base": "raw_mean_class_text_embedding_no_initial_normalization",
+    "enhanced_base": false, "residual_initialization": "zeros", "residual_scale": 0.5,
+    "effective_weights": "fixed_raw_base_plus_0.5_times_trainable_residual",
+    "bias": false, "normalize_features": true, "normalize_effective_weights_every_forward": true,
+    "loss": "image_mean_cross_entropy_without_extra_regularizer",
+    "exp_scale": "shared_frozen_CLIP_logit_scale",
+    "official_difference": "common_SGD300_no_warmup_last_checkpoint_instead_of_original_TaskRes_optimizer_and_selection_recipe"
+  },
+  "CrossModal": {
+    "class": "CrossModalAdapter", "method_id": "CrossModal", "variant_label": "CrossModal_linear_ZS_equal_modal_common_SGD",
+    "source_commit": "c0eccb7baa9ab30ba14629c56eb6ce86e53f1016",
+    "source": "engine/model/head.py:52-108; engine/model/logit.py:6-21; train.py:27,133-202",
+    "classifier": "linear", "initialization": "CPU_unit_normalized_mean_raw_text_embeddings",
+    "bias": false, "normalize_features": true, "normalize_weights_every_forward": false,
+    "text_resources": "one_frozen_raw_mean_embedding_per_class_from_common_template_bank",
+    "text_pool_difference": "original_individual_multitemplate_text_samples_replaced_by_shared_class_means; single-template_tasks_equivalent_resource",
+    "text_sampling": "B_uniform_class_indices_with_replacement_using_private_CPU_generator",
+    "text_seed": "bound_per_run_by_formal_runner",
+    "image_rows_per_step": "B_from_common_image_plan", "text_rows_per_step": "B",
+    "total_rows_per_step": "2B", "image_loss_weight": 0.5, "text_loss_weight": 0.5,
+    "loss": "mean_CE_over_concatenated_B_images_and_B_texts",
+    "private_text_rng_saved_in_state_dict": true,
+    "exp_scale": "shared_frozen_CLIP_logit_scale_instead_of_native_CLI_fixed_log_scale4.60517",
+    "frozen_image_and_text_encoders": true, "wise_ft_enabled": false,
+    "official_difference": "common_image_stream_plus_equal_text_rows; private_replacement_sampling_not_native_shuffled_drop_last_loader; no_validation_hyperparameter_sweep; common_SGD300_last_checkpoint"
+  }
+}

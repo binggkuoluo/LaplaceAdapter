@@ -1,0 +1,13 @@
+# Static dependency candidates only. Not a historical environment lockfile.
+# Exact versions and platform-specific PyTorch wheels still require verification.
+numpy
+scipy
+torch
+torchvision
+Pillow
+psutil
+pandas
+matplotlib
+transformers
+# OpenAI CLIP is a source dependency; do not install an unrelated PyPI 'clip'.
+# Existing repository clip/ and SigLIP model assets require separate provenance checks.
